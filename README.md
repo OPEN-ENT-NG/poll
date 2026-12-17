@@ -24,14 +24,16 @@ Dans le fichier `/poll/deployment/poll/conf.json.template` :
 
 Déclarer l'application dans la liste :
 <pre>
-  {
-   "name": "net.atos~poll~0.2.0",
+  	{
+      "name": "net.atos~poll~${pollVersion}",
       "config": {
         "main" : "net.atos.entng.poll.Poll",
         "port" : 8070,
         "app-name" : "Poll",
         "app-address" : "/poll",
         "app-icon" : "poll-large",
+        "app-type" : "END_USER",
+        "auto-redeploy": false,
         "host": "${host}",
         "ssl" : $ssl,
         "userbook-host": "${host}",
@@ -40,16 +42,10 @@ Déclarer l'application dans la liste :
         "mode" : "${mode}",
         "entcore.port" : 8009
       }
-  }
+    }
 </pre>
 
-Associer une route d'entée à la configuration du module proxy intégré (`"name": "net.atos~poll~0.2.0"`) :
-<pre>
-	{
-		"location": "/poll",
-		"proxy_pass": "http://localhost:8070"
-	}
-</pre>
+Il n'y a plus de route à déclarer : dans le springboard, Traefik envoie `/poll` au module, que vertx-service-launcher enregistre automatiquement (préfixe tiré de `path-prefix`, ou à défaut du nom de la classe `main` en minuscules).
 
 # Présentation du module
 
